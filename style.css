@@ -1,15 +1,9 @@
+/* Config Global*/
 * {
-   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif; 
-}
-
-header {
-    background-color: #006CE4;
-    padding: 5px;
-}
-
-nav ul {
-    display: flex;
-    justify-content: space-around;
+   font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+   margin: 0;
+   padding: 0;
+   box-sizing: border-box;
 }
 
 a {
@@ -21,8 +15,66 @@ a {
 
 li {
     list-style: none;
-    margin-top: 10px;
+}
 
+/* Index */
+header {
+    background-color: #006CE4;
+    height: 70px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 20px;
+}
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+}
+
+.navbar img {
+    height: 50px;
+    width: auto;
+}
+
+nav ul {
+    display: flex;
+    justify-content: space-around;
+    gap: 20px;
+}
+
+.paisaje {
+    width: 100%;
+    height: 500px;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+}
+
+main {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 600px;
+    margin-top: 0;
+}
+
+main h1,
+main p {
+    position: relative;
+    z-index: 2;
+    color: white;
+    text-align: center;
+}
+
+main p {
+    font-size: 28px;
 }
 
 .browser {
@@ -30,30 +82,61 @@ li {
     padding: 1%;
     display: flex;
     justify-content: space-around;
+    width: 70%;
+    border-radius: 10px;
+    margin: 20px auto;
+    gap: 15px;
 }
+
+.browser input {
+    border: none;
+    border-radius: 12px;
+    padding: 12px 16px;
+    font-size: 16px;
+    background-color: rgba(255, 255, 255, 0.95);
+    color: #333;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    flex: 1;
+}
+
+
 
 .card {
     background-color: #F1911E;
     padding: 10px;
-    margin-top: 20px;
-    margin-left: 5%;
-    width: 50%;
-    height: 300px;
+    margin: 10px;
+    height: fit-content;
+    border-radius: 3%;
+    overflow: hidden;
+    max-width: fit-content;
+    word-wrap: break-word;
 }
 
-.card-tittle{
-    color: #ffff;
+.card p{
+    font-size: 18px;
+    color: white;
     font-weight: bold;
+}
 
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    padding: 10px;
+    justify-content: center;
+    gap: 50px;
 }
 
 .cards-section-title {
     color: #F1911E;
+    text-align: center;
+    font-size: 32px;
 }
 
 .title {
     font-weight: bolder;
-    color: #F1911E;
+    color: white;
+    text-align: start;
+    font-size: 56px;
 }
 
 footer {
@@ -66,21 +149,6 @@ footer a {
     color: white;
 }
 
-.contact-form {
-    background-color: #006CE4;
-    padding: 1%;
-    color: white;
-    font-weight: bold;
-}
-
-.contact-line {
-    padding: 10px;
-}
-
-.mail-line {
-    margin-left: 1.7%;
-}
-
 .footer-column {
     display: flex;
     justify-content: space-around;
@@ -88,27 +156,212 @@ footer a {
     margin-top: 20px;
 }
 
-.paisaje {
-    width: 70%;
-    height: auto;
+/* Servicios */
+.services-section {
+    padding: 60px 20px 100px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
-main {
+.services-title {
+    font-size: 44px;
+    font-weight: bold;
+    color: #F1911E;
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.services-subtitle {
+    font-size: 18px;
+    color: #666;
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.service-card {
+    background-color: #f8f9fa;
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.service-card:hover {
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+    background-color: #fff;
+}
+
+.service-icon {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 24px;
+    color: #006CE4;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    font-size: 16px;
+    color: #666;
+    line-height: 1.6;
+}
+
+/* Contacto Page Styles */
+.contact-section {
+    padding: 60px 20px;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.contact-intro {
+    max-width: 640px;
+    margin: 0 auto 40px;
+    text-align: center;
+}
+
+.contact-intro p {
+    color: #333;
+    font-size: 18px;
+    line-height: 1.8;
+    margin-top: 14px;
+}
+
+.contact-card {
+    background-color: #006CE4;
+    border-radius: 30px;
+    box-shadow: 0 24px 50px rgba(15, 23, 42, 0.12);
+    padding: 40px;
+}
+
+.contact-form {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    margin-top: 20px;
+    gap: 24px;
+    color: #fff;
 }
 
-.card-section {
+.contact-row {
     display: flex;
-    align-items: center;
-    min-height: 100vh;
+    gap: 20px;
+    flex-wrap: wrap;
 }
 
-
-.card-container {
+.contact-field {
+    flex: 1;
+    min-width: 220px;
     display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.contact-form label {
+    font-weight: 700;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
     width: 100%;
-    padding: 10px;
+    padding: 16px 18px;
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    background-color: rgba(255, 255, 255, 0.95);
+    font-size: 16px;
+    color: #111827;
+    outline: none;
+}
+
+.contact-form textarea {
+    resize: vertical;
+    min-height: 160px;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+    border-color: #006CE4;
+    box-shadow: 0 0 0 4px rgba(0, 108, 228, 0.12);
+}
+
+.contact-actions {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-primary {
+    background-color: #F1911E;
+    color: white;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 32px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background-color: #d17612;
+}
+
+/* Destinos */
+.destinations-section .card-container {
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+}
+
+.destinations-section .card {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    width: min(900px, 100%);
+    min-height: 220px;
+    padding: 20px;
+    background-color: #f8f3eb;
+    border: 1px solid rgba(15, 23, 42, 0.12);
+    border-radius: 24px;
+    box-shadow: 0 20px 60px rgba(15, 23, 42, 0.25);
+}
+
+.destinations-section .card img {
+    width: 220px;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 18px;
+    flex-shrink: 0;
+}
+
+.destinations-section .card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+    text-align: left;
+    align-items: flex-start;
+    max-width: 520px;
+}
+
+.destinations-section .card-content .card-tittle {
+    margin: 0;
+    font-size: 24px;
+    color: #006CE4;
+    text-align: left;
+}
+
+.destinations-section .card-content p {
+    margin: 0;
+    font-size: 16px;
+    color: #334155;
+    line-height: 1.7;
+    text-align: left;
 }
